@@ -47,7 +47,7 @@ curl -X PUT http://localhost:8080/animals/5 -H "Content-Type: application/json" 
 curl -X DELETE http://localhost:8080/animals/5
 
 # логи и остановка
-docker compose logs api
+docker compose logs animals-api catalog-api gateway
 docker compose down
 ```
 
