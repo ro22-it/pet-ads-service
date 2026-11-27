@@ -11,7 +11,7 @@ PostgreSQL хранит объявления и избранное между п
 ## Демонстрация
 
 ```bash
-docker compose up -d --build
+bash scripts/run-macos.sh
 docker compose ps
 curl http://localhost:8080/health
 curl http://localhost:8080/animals
@@ -21,4 +21,4 @@ curl 'http://localhost:8080/favorites?userId=1'
 docker compose logs animals-api catalog-api favorites-api gateway
 ```
 
-Результат нового Compose-сценария нужно подтвердить запуском на машине сдачи: локальная сборка образов ранее не завершилась, поэтому работа всех контейнеров не заявляется как проверенная.
+Сборка трёх Java-образов и запуск Compose проверены в Colima. Все шесть сервисов отображались в `docker compose ps`, PostgreSQL и Redis были `healthy`. `/health`, `/animals`, фильтр `/catalog?type=cat`, добавление и чтение `/favorites` вернули ожидаемые ответы. После перезапуска PostgreSQL объявления и избранное сохранились. Текстовый вывод сохранён в `docs/final-project/verification.md`.

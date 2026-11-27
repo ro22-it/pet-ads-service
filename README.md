@@ -6,11 +6,24 @@
 Пользователь может посмотреть список объявлений, добавить своё и снять его,
 когда животное нашло дом.
 
-Состав итогового варианта: Nginx Gateway, Animals API, Catalog API, Favorites API, PostgreSQL и Redis. Запуск контейнеров этой версии ещё нужно подтвердить на компьютере сдачи.
+Итоговый вариант проверен в Docker Compose: Nginx Gateway, Animals API, Catalog API, Favorites API, PostgreSQL и Redis. Вывод контейнеров и HTTP-сценарий: [docs/final-project/verification.md](docs/final-project/verification.md).
 
-## Запуск (КТ 4 — Compose)
+## Запуск
+
+На Mac скрипт собирает Java-образы с узкими BuildKit-разрешениями и поднимает Compose:
+
 ```bash
-docker compose up -d --build
+# Docker Desktop
+bash scripts/run-macos.sh
+
+# Colima
+colima start
+DOCKER_CONTEXT=colima bash scripts/run-macos.sh
+```
+
+Затем проверь API:
+
+```bash
 docker compose ps
 curl http://localhost:8080/health
 curl http://localhost:8080/animals
@@ -18,6 +31,8 @@ curl 'http://localhost:8080/catalog?type=cat'
 curl -X POST http://localhost:8080/favorites -H 'Content-Type: application/json' -d '{"userId":1,"animalId":1}'
 curl 'http://localhost:8080/favorites?userId=1'
 ```
+
+Скрипт находится в [scripts/run-macos.sh](scripts/run-macos.sh); он создаёт временные копии build-контекстов в `/tmp`, не отключая проверки BuildKit. После успешной сборки можно пользоваться обычными командами `docker compose ps`, `docker compose logs` и `docker compose down`.
 
 Состав `docker-compose.yml`:
 | Сервис | Образ | Что делает |
