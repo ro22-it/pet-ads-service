@@ -14,19 +14,21 @@
 <path d="M395 290 H560" class="edge"/><text x="478" y="275" text-anchor="middle" class="small">HTTP: управление</text>
 <path d="M1045 340 H880" class="edge"/><text x="962" y="325" text-anchor="middle" class="small">HTTP: поиск</text>
 <!-- Containers -->
-<rect x="35" y="560" width="1370" height="650" rx="22" fill="#fff" stroke="#d0d5dd" stroke-width="2"/>
+<rect x="35" y="560" width="1370" height="660" rx="22" fill="#fff" stroke="#d0d5dd" stroke-width="2"/>
 <text x="75" y="615" class="title">C4 Level 2 — Container</text><text x="75" y="650" class="sub">Рабочая микросервисная схема: Compose services</text>
 <rect x="75" y="800" width="210" height="130" class="box" fill="#eaf2ff" stroke="#4e79a7"/><text x="180" y="850" text-anchor="middle" class="label">Клиент</text><text x="180" y="885" text-anchor="middle" class="small">Browser / curl</text>
 <rect x="355" y="800" width="230" height="130" class="box" fill="#fff3d6" stroke="#c58b21"/><text x="470" y="850" text-anchor="middle" class="label">Nginx Gateway</text><text x="470" y="885" text-anchor="middle" class="small">порт 8080</text>
 <rect x="660" y="710" width="270" height="130" class="box" fill="#e8f5e9" stroke="#4d8b57"/><text x="795" y="760" text-anchor="middle" class="label">Animals API</text><text x="795" y="795" text-anchor="middle" class="small">CRUD объявлений, Java 21</text>
 <rect x="660" y="920" width="270" height="130" class="box" fill="#e8f5e9" stroke="#4d8b57"/><text x="795" y="970" text-anchor="middle" class="label">Catalog API</text><text x="795" y="1005" text-anchor="middle" class="small">Чтение каталога, Java 21</text>
+<rect x="660" y="1070" width="270" height="100" class="box" fill="#e8f5e9" stroke="#4d8b57"/><text x="795" y="1110" text-anchor="middle" class="label">Favorites API</text><text x="795" y="1140" text-anchor="middle" class="small">Избранные объявления, Java 21</text>
 <path d="M285 850 H345" class="edge"/><text x="315" y="830" text-anchor="middle" class="small">HTTP</text>
 <path d="M585 835 L650 785" class="edge"/><text x="610" y="785" class="small">/animals</text>
 <path d="M585 890 L650 975" class="edge"/><text x="610" y="955" class="small">/catalog</text>
-<path d="M930 770 H1050" class="edge"/><path d="M930 985 H1050" class="edge"/>
+<path d="M585 905 L650 1110" class="edge"/><text x="610" y="1070" class="small">/favorites</text>
+<path d="M930 770 H1050" class="edge"/><path d="M930 985 H1050" class="edge"/><path d="M930 1120 L1050 820" class="edge"/>
 <rect x="1070" y="700" width="260" height="130" class="box" fill="#fdecec" stroke="#b54747"/><text x="1200" y="755" text-anchor="middle" class="label">PostgreSQL 16</text><text x="1200" y="790" text-anchor="middle" class="small">Основная БД объявлений</text>
 <rect x="1070" y="925" width="260" height="130" class="box" fill="#f3eafa" stroke="#80569b"/><text x="1200" y="980" text-anchor="middle" class="label">Redis Cache</text><text x="1200" y="1015" text-anchor="middle" class="small">Каталог, TTL 60 секунд</text>
-<text x="75" y="1145" class="small">Персистентные данные находятся в PostgreSQL (том db_data); Redis можно пересоздать без потери объявлений.</text>
+<text x="75" y="1195" class="small">Compose запускает три API; PostgreSQL сохраняет данные в томе db_data, Redis хранит только временный кэш.</text>
 <!-- Components -->
 <rect x="35" y="1240" width="1370" height="520" rx="22" fill="#fff" stroke="#d0d5dd" stroke-width="2"/>
 <text x="75" y="1295" class="title">C4 Level 3 — Components внутри Animals API</text>

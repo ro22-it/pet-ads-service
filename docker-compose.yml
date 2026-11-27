@@ -51,6 +51,18 @@ services:
       redis:
         condition: service_healthy
 
+  favorites-api:
+    build: ./favorites
+    container_name: pet-ads-favorites-api
+    environment:
+      PORT: "8082"
+      DB_URL: jdbc:postgresql://db:5432/app
+      DB_USER: postgres
+      DB_PASSWORD: "1234"
+    depends_on:
+      db:
+        condition: service_healthy
+
   gateway:
     image: nginx:1.27-alpine
     container_name: pet-ads-gateway
@@ -61,6 +73,7 @@ services:
     depends_on:
       - animals-api
       - catalog-api
+      - favorites-api
 
 volumes:
   db_data:
