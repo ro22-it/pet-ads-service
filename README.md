@@ -54,7 +54,7 @@ docker compose down
 Результаты проверки (скриншоты и выводы `compose ps`, `curl`, `compose logs`, проверка сохранности данных) —
 в [docs/kt4](docs/kt4).
 
-Архитектура C4 и пояснения находятся в [docs/kt5](docs/kt5), описание итогового проекта — в [docs/final-project](docs/final-project).
+Архитектура C4 и пояснения находятся в [docs/kt5](docs/kt5), [PNG схем](docs/kt5/architecture.png); описание итогового проекта — в [docs/final-project](docs/final-project).
 
 ## Работа с Git (КТ 1)
 - ветки: `main`, `feature/crud-api`, `feature/filters`, `docs/readme-status`;

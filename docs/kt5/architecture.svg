@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1800" viewBox="0 0 1440 1800">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#425466"/></marker></defs>
+<rect width="1440" height="1800" fill="#f7f9fc"/>
+<style>text{font-family:Arial,sans-serif;fill:#1d2939}.title{font-size:32px;font-weight:bold}.sub{font-size:20px;fill:#475467}.box{stroke-width:2;rx:16}.label{font-size:21px;font-weight:bold}.small{font-size:16px;fill:#344054}.edge{stroke:#425466;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+<!-- Context -->
+<rect x="35" y="30" width="1370" height="500" rx="22" fill="#fff" stroke="#d0d5dd" stroke-width="2"/>
+<text x="75" y="85" class="title">C4 Level 1 — Context</text><text x="75" y="120" class="sub">Кто использует Pet Ads Service и зачем</text>
+<rect x="95" y="240" width="300" height="150" class="box" fill="#eaf2ff" stroke="#4e79a7"/>
+<text x="245" y="290" text-anchor="middle" class="label">Владелец животного</text><text x="245" y="330" text-anchor="middle" class="small">Создаёт и изменяет объявления</text>
+<rect x="570" y="220" width="300" height="190" class="box" fill="#e8f5e9" stroke="#4d8b57"/>
+<text x="720" y="285" text-anchor="middle" class="label">Pet Ads Service</text><text x="720" y="325" text-anchor="middle" class="small">Публикация и поиск</text><text x="720" y="352" text-anchor="middle" class="small">объявлений о животных</text>
+<rect x="1045" y="240" width="300" height="150" class="box" fill="#eaf2ff" stroke="#4e79a7"/>
+<text x="1195" y="290" text-anchor="middle" class="label">Будущий хозяин</text><text x="1195" y="330" text-anchor="middle" class="small">Ищет питомца и читает каталог</text>
+<path d="M395 290 H560" class="edge"/><text x="478" y="275" text-anchor="middle" class="small">HTTP: управление</text>
+<path d="M1045 340 H880" class="edge"/><text x="962" y="325" text-anchor="middle" class="small">HTTP: поиск</text>
+<!-- Containers -->
+<rect x="35" y="560" width="1370" height="650" rx="22" fill="#fff" stroke="#d0d5dd" stroke-width="2"/>
+<text x="75" y="615" class="title">C4 Level 2 — Container</text><text x="75" y="650" class="sub">Рабочая микросервисная схема: Compose services</text>
+<rect x="75" y="800" width="210" height="130" class="box" fill="#eaf2ff" stroke="#4e79a7"/><text x="180" y="850" text-anchor="middle" class="label">Клиент</text><text x="180" y="885" text-anchor="middle" class="small">Browser / curl</text>
+<rect x="355" y="800" width="230" height="130" class="box" fill="#fff3d6" stroke="#c58b21"/><text x="470" y="850" text-anchor="middle" class="label">Nginx Gateway</text><text x="470" y="885" text-anchor="middle" class="small">порт 8080</text>
+<rect x="660" y="710" width="270" height="130" class="box" fill="#e8f5e9" stroke="#4d8b57"/><text x="795" y="760" text-anchor="middle" class="label">Animals API</text><text x="795" y="795" text-anchor="middle" class="small">CRUD объявлений, Java 21</text>
+<rect x="660" y="920" width="270" height="130" class="box" fill="#e8f5e9" stroke="#4d8b57"/><text x="795" y="970" text-anchor="middle" class="label">Catalog API</text><text x="795" y="1005" text-anchor="middle" class="small">Чтение каталога, Java 21</text>
+<path d="M285 850 H345" class="edge"/><text x="315" y="830" text-anchor="middle" class="small">HTTP</text>
+<path d="M585 835 L650 785" class="edge"/><text x="610" y="785" class="small">/animals</text>
+<path d="M585 890 L650 975" class="edge"/><text x="610" y="955" class="small">/catalog</text>
+<path d="M930 770 H1050" class="edge"/><path d="M930 985 H1050" class="edge"/>
+<rect x="1070" y="700" width="260" height="130" class="box" fill="#fdecec" stroke="#b54747"/><text x="1200" y="755" text-anchor="middle" class="label">PostgreSQL 16</text><text x="1200" y="790" text-anchor="middle" class="small">Основная БД объявлений</text>
+<rect x="1070" y="925" width="260" height="130" class="box" fill="#f3eafa" stroke="#80569b"/><text x="1200" y="980" text-anchor="middle" class="label">Redis Cache</text><text x="1200" y="1015" text-anchor="middle" class="small">Каталог, TTL 60 секунд</text>
+<text x="75" y="1145" class="small">Персистентные данные находятся в PostgreSQL (том db_data); Redis можно пересоздать без потери объявлений.</text>
+<!-- Components -->
+<rect x="35" y="1240" width="1370" height="520" rx="22" fill="#fff" stroke="#d0d5dd" stroke-width="2"/>
+<text x="75" y="1295" class="title">C4 Level 3 — Components внутри Animals API</text>
+<rect x="90" y="1450" width="220" height="120" class="box" fill="#eaf2ff" stroke="#4e79a7"/><text x="200" y="1498" text-anchor="middle" class="label">HTTP Request</text><text x="200" y="1530" text-anchor="middle" class="small">REST / JSON</text>
+<rect x="390" y="1425" width="260" height="150" class="box" fill="#e8f5e9" stroke="#4d8b57"/><text x="520" y="1478" text-anchor="middle" class="label">App</text><text x="520" y="1510" text-anchor="middle" class="small">Обработчики и</text><text x="520" y="1535" text-anchor="middle" class="small">маршрутизация</text>
+<rect x="390" y="1620" width="260" height="90" class="box" fill="#fff3d6" stroke="#c58b21"/><text x="520" y="1675" text-anchor="middle" class="label">Json</text>
+<rect x="735" y="1425" width="270" height="150" class="box" fill="#f3eafa" stroke="#80569b"/><text x="870" y="1478" text-anchor="middle" class="label">AnimalRepository</text><text x="870" y="1510" text-anchor="middle" class="small">SQL через JDBC</text>
+<rect x="735" y="1620" width="270" height="90" class="box" fill="#f2f4f7" stroke="#667085"/><text x="870" y="1675" text-anchor="middle" class="label">Animal model</text>
+<rect x="1090" y="1440" width="250" height="125" class="box" fill="#fdecec" stroke="#b54747"/><text x="1215" y="1495" text-anchor="middle" class="label">PostgreSQL</text><text x="1215" y="1528" text-anchor="middle" class="small">таблица animals</text>
+<path d="M310 1510 H380" class="edge"/><path d="M650 1490 H725" class="edge"/><path d="M1005 1490 H1080" class="edge"/><path d="M520 1575 V1610" class="edge"/><path d="M870 1575 V1610" class="edge"/>
+<text x="720" y="1740" class="small">Владелец схемы: Animals API. Каталог — отдельный сервис с собственным Redis-кэшем.</text>
+</svg>
