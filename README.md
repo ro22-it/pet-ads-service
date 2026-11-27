@@ -6,7 +6,7 @@
 Пользователь может посмотреть список объявлений, добавить своё и снять его,
 когда животное нашло дом.
 
-Статус: CRUD API с PostgreSQL запускается через Docker Compose (КТ 4); материалы архитектурной и итоговой работ находятся в `docs/kt5/` и `docs/final-project/`.
+Статус: микросервисная версия сервиса запускается через Docker Compose: Nginx Gateway, Animals API, Catalog API, PostgreSQL и Redis.
 
 ## Запуск (КТ 4 — Compose)
 ```bash
@@ -18,10 +18,13 @@ curl http://localhost:8080/animals
 Состав `docker-compose.yml`:
 | Сервис | Образ | Что делает |
 |--------|-------|------------|
-| `db` | `postgres:16` | база `app`, пользователь `postgres` / `1234`, данные в томе `db_data` → `/var/lib/postgresql/data` |
-| `api` | сборка из `./api` | CRUD API на порту 8080, подключается к `db` по имени сервиса |
+| `gateway` | `nginx:1.27-alpine` | единственная внешняя точка входа на порту 8080; маршрутизирует запросы к API |
+| `animals-api` | сборка из `./api` | создание, изменение, удаление и получение объявлений |
+| `catalog-api` | сборка из `./catalog` | чтение и фильтрация каталога; кэширование ответов в Redis на 60 секунд |
+| `db` | `postgres:16` | основное хранилище объявлений в базе `app`, данные в томе `db_data` |
+| `redis` | `redis:7-alpine` | кэш каталога; при недоступности Redis сервис читает данные из PostgreSQL |
 
-- `environment` — параметры базы (`POSTGRES_*`) и подключения API (`DB_URL`, `DB_USER`, `DB_PASSWORD`);
+- `environment` — параметры базы и подключения микросервисов;
 - `depends_on` с `condition: service_healthy` — API стартует только после того, как `pg_isready` подтвердил готовность базы;
 - том `db_data` хранит данные вне контейнера, поэтому они переживают `docker compose down` → `up`
   (удаляются только при `docker compose down -v`).
@@ -30,6 +33,7 @@ curl http://localhost:8080/animals
 ```bash
 # список и фильтр
 curl http://localhost:8080/animals
+curl http://localhost:8080/catalog
 curl "http://localhost:8080/animals?type=cat"
 
 # создать
@@ -49,6 +53,8 @@ docker compose down
 
 Результаты проверки (скриншоты и выводы `compose ps`, `curl`, `compose logs`, проверка сохранности данных) —
 в [docs/kt4](docs/kt4).
+
+Архитектура C4 и пояснения находятся в [docs/kt5](docs/kt5), описание итогового проекта — в [docs/final-project](docs/final-project).
 
 ## Работа с Git (КТ 1)
 - ветки: `main`, `feature/crud-api`, `feature/filters`, `docs/readme-status`;
