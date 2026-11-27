@@ -6,7 +6,7 @@
 Пользователь может посмотреть список объявлений, добавить своё и снять его,
 когда животное нашло дом.
 
-Статус: CRUD API с PostgreSQL запускается через Docker Compose (КТ 4), следующий шаг — архитектура (C4).
+Статус: CRUD API с PostgreSQL запускается через Docker Compose (КТ 4); материалы архитектурной и итоговой работ находятся в `docs/kt5/` и `docs/final-project/`.
 
 ## Запуск (КТ 4 — Compose)
 ```bash
@@ -65,3 +65,5 @@ docker compose down
 | `linux/` | КТ 2 — Linux (отчёт и команды) |
 | `api/` | КТ 3 — API в Docker-контейнере |
 | `docker-compose.yml`, `docs/kt4/` | КТ 4 — Compose: CRUD API + PostgreSQL |
+| `docs/kt5/` | КТ 5 — архитектура C4 и подготовка к защите |
+| `docs/final-project/` | Итоговый проект и описание системы |
