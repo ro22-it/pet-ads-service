@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог объявлений о животных — Pet Ads Service">
+    <title>Лапы, крылья и хвосты — Pet Ads Service</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+<nav class="navbar">
+    <div class="container nav-container">
+        <a href="#home" class="logo"><span class="logo-mark"><i class="fa-solid fa-paw"></i></span><span class="logo-name">Лапы, крылья <span>и хвосты</span></span></a>
+        <div class="nav-links">
+            <a href="#animals">Найти питомца</a><a href="#create">Разместить объявление</a>
+        </div>
+        <button class="favorites-toggle" id="favoritesToggle" type="button"><i class="fa-regular fa-heart"></i><span>Избранное</span><b id="favoritesCount">0</b></button>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <div class="container hero-layout">
+        <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Pet Ads Service</span>
+            <h1>У каждого хвостика должен быть <em>свой дом.</em></h1>
+            <p>Знакомьтесь с животными, которым нужна семья. Может быть, ваш лучший друг уже ждёт вас.</p>
+            <div class="hero-actions"><a href="#animals" class="button button-primary">Найти друга <i class="fa-solid fa-arrow-right"></i></a><a href="#create" class="button button-quiet">Разместить объявление</a></div>
+            <div class="hero-note"><span class="avatar-stack"><i class="fa-solid fa-paw"></i><i class="fa-solid fa-heart"></i><i class="fa-solid fa-house"></i></span><span>Маленький шаг — большая перемена</span></div>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация питомца">
+            <div class="art-sun"></div><div class="art-circle"></div>
+            <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+            <div class="pet-emoji" aria-hidden="true">🐶</div>
+            <div class="pet-card"><span class="pet-card-icon"><i class="fa-solid fa-heart"></i></span><div><strong>Новый друг</strong><small>может быть совсем рядом</small></div></div>
+            <div class="art-caption"><span>♥</span> Здесь начинается дружба</div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="trust-strip" aria-label="О сервисе"><div class="container trust-inner"><div><strong id="catalogTotal">—</strong><span>объявления</span></div><i class="trust-divider"></i><div><strong>1</strong><span>добрая история за раз</span></div><span class="live-status"><i></i><span id="catalogStatus" role="status">Подключаемся к сервисам…</span></span></div></section>
+
+    <section class="search-section" id="animals">
+        <div class="container">
+            <div class="section-heading"><div><span class="eyebrow eyebrow-dark">Встреча уже близко</span><h2 class="section-title">Ищут дом</h2><p>Выберите своего будущего друга среди наших подопечных.</p></div><span class="catalog-label"><i class="fa-solid fa-paw"></i> Каталог питомцев</span></div>
+            <div class="filter-panel">
+                <label class="filter-field"><span>Кто вам по душе?</span><select id="animalType" aria-label="Вид животного">
+                    <option value="">Все виды</option><option value="cat">Кошки</option><option value="dog">Собаки</option><option value="bird">Птицы</option><option value="other">Другие</option>
+                </select></label>
+                <label class="filter-field"><span>Стоимость</span><select id="animalPrice" aria-label="Стоимость">
+                    <option value="">Любая стоимость</option><option value="free">Отдают бесплатно</option><option value="paid">Платные</option>
+                </select></label>
+                <label class="filter-field"><span>Сортировка</span><select id="animalSort" aria-label="Сортировка">
+                    <option value="newest">Сначала новые</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="young">Сначала младше</option>
+                </select></label>
+                <button class="button button-filter" id="filterButton" type="button"><i class="fa-solid fa-sliders"></i> Показать</button>
+            </div>
+            <div class="catalog-toolbar"><span id="catalogCount">Загружаем объявления…</span><button class="text-button" id="allAnimalsButton" type="button" hidden>Вернуться ко всем объявлениям</button></div>
+            <div id="message" role="status" aria-live="polite"></div><div id="animalsGrid" class="animals-grid"></div>
+        </div>
+    </section>
+
+    <section class="create-section" id="create"><div class="container create-layout">
+        <div class="create-copy"><span class="eyebrow eyebrow-light">Нужна помощь?</span><h2>Помогите питомцу найти семью</h2><p>Расскажите о животном — и его история начнётся здесь. Заполните несколько полей, чтобы добавить объявление.</p><div class="create-paw"><i class="fa-solid fa-paw"></i></div></div>
+        <div class="form-card"><div class="form-card-heading"><span class="form-icon"><i class="fa-solid fa-pen-to-square"></i></span><div><h3>Новое объявление</h3><p>Это займёт всего минуту</p></div></div>
+            <form id="createAnimalForm" class="create-form">
+                <label>Кличка<input name="name" placeholder="Например, Мурка" required maxlength="100"></label>
+                <label>Вид животного<select name="type" required><option value="">Выберите вид</option><option value="cat">Кошка</option><option value="dog">Собака</option><option value="bird">Птица</option><option value="other">Другое</option></select></label>
+                <label>Порода <span class="optional">необязательно</span><input name="breed" placeholder="Например, домашняя"></label>
+                <div class="form-row"><label>Возраст, лет<input name="age" type="number" min="0" value="0" required></label><label>Стоимость, ₽<input name="price" type="number" min="0" value="0" required></label></div>
+                <button class="button button-primary button-submit" type="submit">Опубликовать объявление <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div></section>
+</main>
+
+<footer class="footer"><div class="container footer-inner"><a href="#home" class="logo footer-logo"><span class="logo-mark"><i class="fa-solid fa-paw"></i></span><span class="logo-name">Лапы, крылья <span>и хвосты</span></span></a><p>Пусть у каждого будет свой дом <span>♥</span></p><a class="source-link" href="https://github.com/nikitatatata/praktika-ithub-kanban" target="_blank" rel="noreferrer">Проект frontend <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></footer>
+<script src="js/api.js"></script><script src="js/app.js"></script>
+</body>
+</html>

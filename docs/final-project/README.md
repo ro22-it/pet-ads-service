@@ -11,11 +11,13 @@ Pet Ads Service помогает владельцам публиковать о�
 | `animals-api` | CRUD объявлений: `/health`, `/animals`, `/animals/{id}` |
 | `catalog-api` | Чтение и фильтрация каталога: `/health`, `/catalog?type=cat`; Redis-кэш на 60 секунд |
 | `favorites-api` | Работа с избранным: `GET /favorites?userId=1`, `POST /favorites`, `DELETE /favorites/{id}` |
-| `gateway` | Nginx API Gateway: единый вход на `localhost:8080`, маршрутизация к трём API |
+| `gateway` | Nginx раздаёт frontend и направляет API-запросы; единый адрес `localhost:8080` |
 | `db` | PostgreSQL 16 — объявления и избранное; том `db_data` |
 | `redis` | Кэш каталога |
 
-Все три Java API имеют отдельные папки и Dockerfile. Gateway направляет `/catalog` в Catalog API, `/favorites` в Favorites API, остальные маршруты — в Animals API. Все прикладные сервисы используют общую базу PostgreSQL. Каталог кэшируется до 60 секунд, поэтому его список может обновиться с задержкой после записи объявления.
+Все три Java API имеют отдельные папки и Dockerfile. Frontend из проекта [«Лапы, крылья и хвосты»](https://github.com/nikitatatata/praktika-ithub-kanban) размещён в `frontend/`. Nginx раздаёт его на `localhost:8080` и направляет `/catalog` в Catalog API, `/favorites` в Favorites API, `/animals` и `/health` — в Animals API. Поэтому браузер обращается к интерфейсу и API через один адрес. Все прикладные сервисы используют общую базу PostgreSQL. Каталог кэшируется до 60 секунд, поэтому его список может обновиться с задержкой после записи объявления.
+
+В интерфейсе работают просмотр каталога, фильтр по виду и стоимости, сортировка, добавление объявления и избранное. Для избранного используется демонстрационный `userId=1001`, так как авторизация не реализована в backend. Регистрация, профиль и сборы из исходного интерфейса не подключены: соответствующих API в итоговом проекте нет.
 
 ## Архитектура
 
@@ -23,7 +25,11 @@ Pet Ads Service помогает владельцам публиковать о�
 
 ## Сборка и запуск
 
+Публичная статическая демо-страница: <https://ro22-it.github.io/pet-ads-service/>. Она использует демо-данные и сохраняет изменения в локальном браузере, потому что GitHub Pages не запускает этот Docker backend. Локальная версия ниже подключается к настоящим API.
+
 На Mac запусти `bash scripts/run-macos.sh` (Docker Desktop) или `colima start`, затем `DOCKER_CONTEXT=colima bash scripts/run-macos.sh` (Colima). Скрипт собирает три API и выполняет `docker compose up -d`; затем проверь результат через `docker compose ps`.
+
+После запуска открой <http://localhost:8080> — этот адрес одновременно раздаёт frontend и служит входом к API.
 
 Сборка трёх Java-образов и работа сервисов проверены в Colima. Результаты контейнеров, HTTP-запросов и перезапуска PostgreSQL записаны в [verification.md](verification.md).
 
